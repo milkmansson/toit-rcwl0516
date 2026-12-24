@@ -25,7 +25,7 @@ class Rwcl0516:
     callback-clear_ = null
     if pin is int:
       pin_ = gpio.Pin pin --input  --pull-down
-    if pin is gpio.Pin:
+    else if pin is gpio.Pin:
       pin_ = pin
     else:
       logger_.error "Unknown type passed to constructor."
@@ -83,5 +83,5 @@ class Rwcl0516:
   stop-callbacks -> none:
     tasks_.keys.do:
       if it != WAIT-FOR-DETECTION-TASK-FLAG:
-        logger_.info "stop-all-tasks: stopped task." --tags={"task" : "$it", "was-cancelled" : it.is-cancelled }
+        logger_.info "stop-all-tasks: stopped task." --tags={"task" : "$it", "was-cancelled" : tasks_[it].is-canceled }
         tasks_[it].cancel
